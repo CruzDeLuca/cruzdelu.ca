@@ -333,6 +333,9 @@
     splashSwapTimer = setTimeout(() => {
       splashSwapTimer = null;
       splashIdx = (splashIdx + 1) % SPLASH_LINES.length;
+      try {
+        localStorage.setItem('cruz_splash_idx', String(splashIdx));
+      } catch (_) {}
       renderSplashLine(splashIdx);
 
       // Snap to entering offset without transition, then glide into place
@@ -1208,10 +1211,4 @@
 
   lastFrameMs = performance.now();
   rafId = requestAnimationFrame(tick);
-
-  console.log(
-    '%c Cruz DeLuca %c — cozy mode (turbo GPU). Space: play/pause · M: mute · 1/2/3: room lights · R: replay',
-    'background:#f5b06e;color:#140e1a;border-radius:4px 0 0 4px;padding:2px 6px;font-weight:600;',
-    'background:#1b1325;color:#f7eee2;border-radius:0 4px 4px 0;padding:2px 6px;'
-  );
 })();
